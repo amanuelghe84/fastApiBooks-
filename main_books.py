@@ -49,7 +49,7 @@ app = FastAPI(
 async def create_book(payload: book |  list[book]) -> book | list[book]:
     if isinstance(payload, list):
         for item in payload:
-        item["id"] = len(books) + 1
+        item[id: int] = len(books) + 1
         books.append(item)
     else:
         payload["id"] = len(books) + 1
@@ -61,9 +61,9 @@ async def create_book(payload: book |  list[book]) -> book | list[book]:
 
 
 
-@app.get(f"{SCALAR_URL}") # type: ignore
+@app.get(f"{SCALAR_URL}") 
 async def get_scalar()-> HTMLResponse:
-    content: HTMLResponse = get_scalar_api_reference( # type: ignore
+    content: HTMLResponse = get_scalar_api_reference(
         openapi_url=app.openapi_url, title=APP_NAME
     )
     
